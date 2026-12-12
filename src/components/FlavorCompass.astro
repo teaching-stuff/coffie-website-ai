@@ -1,0 +1,93 @@
+---
+import { DEFAULT_COMPASS } from '../data/coffees';
+import { formatPrice, getCompassMatch, getTempServingNote } from '../lib/coffee';
+
+const initialMatch = getCompassMatch(DEFAULT_COMPASS);
+const initialTempNote = getTempServingNote(DEFAULT_COMPASS.temp);
+---
+
+<section class="section alchemist-section" id="alchemist">
+  <div class="container">
+    <div class="alchemist-card">
+      <div class="alchemist-intro">
+        <span class="eyebrow eyebrow-warm">Interactive Tasting Guide</span>
+        <h2 class="section-title">The <em>Flavor Compass</em></h2>
+        <p class="alchemist-copy">
+          Not sure where to begin? Tell our baristas the mood you're chasing today, and we'll pair you with a one-of-a-kind pour tailored to your palate.
+        </p>
+        <div class="alchemist-photo-wrap">
+          <img
+            src="/images/signature-drinks.jpg"
+            alt="Three unique specialty coffees: iced yuzu espresso tonic, black sesame charcoal swirl latte, and golden saffron honey cortado"
+            loading="lazy"
+          />
+          <span class="photo-caption">Fig. 02 — House Creations on Stoneware</span>
+        </div>
+      </div>
+
+      <div class="alchemist-interactive">
+        <div class="compass-step">
+          <span class="step-num">01</span>
+          <h3 class="step-title">What temperature calls to you?</h3>
+          <div class="choice-group" data-group="temp">
+            <button type="button" class="choice-chip is-selected" data-value="hot">
+              Steaming &amp; Cozy
+            </button>
+            <button type="button" class="choice-chip" data-value="iced">
+              Crisp &amp; Over Ice
+            </button>
+          </div>
+        </div>
+
+        <div class="compass-step">
+          <span class="step-num">02</span>
+          <h3 class="step-title">Choose a dominant note</h3>
+          <div class="choice-group" data-group="note">
+            <button type="button" class="choice-chip is-selected" data-value="spiced">
+              Warm Spices &amp; Smoke
+            </button>
+            <button type="button" class="choice-chip" data-value="nutty">
+              Toasted Nut &amp; Grain
+            </button>
+            <button type="button" class="choice-chip" data-value="bright">
+              Citrus &amp; Floral
+            </button>
+            <button type="button" class="choice-chip" data-value="rich">
+              Velvety Honey &amp; Cacao
+            </button>
+          </div>
+        </div>
+
+        <div class="compass-step">
+          <span class="step-num">03</span>
+          <h3 class="step-title">How adventurous are you feeling?</h3>
+          <div class="choice-group" data-group="vibe">
+            <button type="button" class="choice-chip is-selected" data-value="comfort">
+              Comforting Twist
+            </button>
+            <button type="button" class="choice-chip" data-value="bold">
+              Bold &amp; Unexpected
+            </button>
+          </div>
+        </div>
+
+        <div class="compass-result" id="compassResult" aria-live="polite">
+          <div class="result-kicker">Your Recommended Pour &middot; {initialTempNote}</div>
+          <div class="result-heading">
+            <h4>{initialMatch.name}</h4>
+            <span class="result-price">{formatPrice(initialMatch.price)}</span>
+          </div>
+          <p class="result-reason">{initialMatch.shortDesc}</p>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" data-action="add" data-id={initialMatch.id}>
+              Add to Tasting Tray
+            </button>
+            <button type="button" class="btn btn-ghost" data-action="detail" data-id={initialMatch.id}>
+              Read Tasting Story
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

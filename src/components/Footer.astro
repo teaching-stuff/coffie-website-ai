@@ -1,0 +1,21 @@
+---
+import { FOOTER_LINKS } from '../data/coffees';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-name">Ochre &amp; Steam</span>
+      <p>Small-batch botanical coffee house &amp; slow roastery. Crafted with warm hands and curious beans.</p>
+    </div>
+    <div class="footer-links">
+      {FOOTER_LINKS.map((link) => <a href={link.href}>{link.label}</a>)}
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="footerYear">{currentYear}</span> Ochre &amp; Steam Coffee Apothecary.</span>
+      <span class="mono-tag">ROASTED WITH WARMTH</span>
+    </div>
+  </div>
+</footer>

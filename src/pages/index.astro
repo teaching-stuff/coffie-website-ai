@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import SensoryTicker from '../components/SensoryTicker.astro';
+import CoffeeMenu from '../components/CoffeeMenu.astro';
+import FlavorCompass from '../components/FlavorCompass.astro';
+import CraftStory from '../components/CraftStory.astro';
+import BrewRituals from '../components/BrewRituals.astro';
+import VisitSection from '../components/VisitSection.astro';
+import Footer from '../components/Footer.astro';
+import DetailModal from '../components/DetailModal.astro';
+import TastingTray from '../components/TastingTray.astro';
+---
+
+<Layout>
+  <Header />
+
+  <main id="top">
+    <Hero />
+    <SensoryTicker />
+    <CoffeeMenu />
+    <FlavorCompass />
+    <CraftStory />
+    <BrewRituals />
+    <VisitSection />
+  </main>
+
+  <Footer />
+  <DetailModal />
+  <TastingTray />
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    import { initApp } from '../scripts/app';
+    initApp();
+  </script>
+</Layout>

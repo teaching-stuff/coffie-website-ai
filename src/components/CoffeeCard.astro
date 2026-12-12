@@ -1,0 +1,56 @@
+---
+import { formatPrice } from '../lib/coffee';
+import type { CoffeeItem } from '../types/coffee';
+
+interface Props {
+  coffee: CoffeeItem;
+}
+
+const { coffee } = Astro.props;
+
+const bars = [
+  { label: 'Body', value: coffee.profile.body },
+  { label: 'Sweetness', value: coffee.profile.sweetness },
+  { label: 'Spice', value: coffee.profile.spice },
+  { label: 'Brightness', value: coffee.profile.brightness },
+];
+---
+
+<article class="coffee-card" data-id={coffee.id} data-category={coffee.category}>
+  <div class="card-accent-bar" style={`background-color: ${coffee.accent};`}></div>
+  <div class="card-top">
+    <span class="card-tag">{coffee.categoryLabel}</span>
+    <span class="card-price">{formatPrice(coffee.price)}</span>
+  </div>
+  <h3 class="card-title">{coffee.name}</h3>
+  <p class="card-desc">{coffee.shortDesc}</p>
+  <div class="card-notes">
+    {coffee.notes.map((note) => <span class="note-chip">{note}</span>)}
+  </div>
+  <div class="tasting-bars" aria-label="Tasting profile">
+    {
+      bars.map((bar) => (
+        <div class="bar-row">
+          <div class="bar-label">
+            <span>{bar.label}</span>
+            <span>{bar.value}%</span>
+          </div>
+          <div class="bar-track">
+            <div
+              class="bar-fill"
+              style={`width:${bar.value}%; background-color:${coffee.accent};`}
+            />
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <div class="card-actions">
+    <button type="button" class="btn-link-detail" data-action="detail" data-id={coffee.id}>
+      Origin &amp; Craft
+    </button>
+    <button type="button" class="btn-add-cup" data-action="add" data-id={coffee.id}>
+      + Add to Tray
+    </button>
+  </div>
+</article>

@@ -1,0 +1,33 @@
+---
+import { BREW_RITUALS } from '../data/coffees';
+---
+
+<section class="section rituals-section" id="rituals">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="eyebrow">Slow Extraction Bar</span>
+      <h2 class="section-title">Three Ways We <em>Wake the Bean</em></h2>
+      <p class="section-lead">
+        Take a seat at the oak slow-bar and watch our brewers tailor water chemistry, grind geometry, and vessel heat to the origin in your cup.
+      </p>
+    </div>
+
+    <div class="rituals-grid">
+      {
+        BREW_RITUALS.map((ritual) => (
+          <article class="ritual-card reveal">
+            <div class="ritual-top">
+              <span class="mono-tag">{ritual.tag}</span>
+              <span class="ritual-spec">{ritual.spec}</span>
+            </div>
+            <h3>{ritual.title}</h3>
+            <p>{ritual.description}</p>
+            <div class="ritual-pairing">
+              <span>Best Paired With:</span> {ritual.pairing}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

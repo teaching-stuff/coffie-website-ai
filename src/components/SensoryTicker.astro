@@ -1,0 +1,18 @@
+---
+import { TASTING_TICKER_NOTES } from '../data/coffees';
+
+const repeatedNotes = [...TASTING_TICKER_NOTES, ...TASTING_TICKER_NOTES];
+---
+
+<section class="sensory-ticker" id="ticker" aria-label="Featured tasting notes">
+  <div class="ticker-track">
+    {
+      repeatedNotes.map((note) => (
+        <>
+          <span>{note}</span>
+          <span class="ticker-dot">&loz;</span>
+        </>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,40 @@
+---
+import { CATEGORY_FILTERS, COFFEES } from '../data/coffees';
+import CoffeeCard from './CoffeeCard.astro';
+---
+
+<section class="section menu-section" id="menu">
+  <div class="container">
+    <div class="section-header split">
+      <div>
+        <span class="eyebrow">The Curated Bar</span>
+        <h2 class="section-title">Eight Signature &amp; <em>Uncommon</em> Cups</h2>
+      </div>
+      <p class="section-lead">
+        Every drink starts with micro-lot beans roasted in 5kg batches, then layered with house-steeped roots, toasted grains, and seasonal blossoms. Nothing artificial — only slow craft.
+      </p>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="filter-bar" role="tablist" aria-label="Filter coffee menu">
+      {
+        CATEGORY_FILTERS.map((filter, idx) => (
+          <button
+            type="button"
+            class:list={['filter-pill', { 'is-active': idx === 0 }]}
+            data-filter={filter.value}
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+          >
+            {filter.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Coffee Grid (server-rendered & dynamically filtered) -->
+    <div class="coffee-grid" id="coffeeGrid">
+      {COFFEES.map((coffee) => <CoffeeCard coffee={coffee} />)}
+    </div>
+  </div>
+</section>

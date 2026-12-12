@@ -1,0 +1,55 @@
+---
+import { HERO_META } from '../data/coffees';
+---
+
+<section class="hero">
+  <div class="hero-bg">
+    <img
+      src="/images/hero-coffee.jpg"
+      alt="Handmade ceramic cup of golden crema espresso with toasted cardamom pods and figs in warm morning light"
+      class="hero-img"
+    />
+    <div class="hero-scrim" aria-hidden="true"></div>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Now Pouring &middot; Autumn Botanical Harvest</span>
+      </div>
+
+      <h1 class="hero-title reveal">
+        Coffee brewed like <em>warm alchemy</em>, poured slow for curious palates.
+      </h1>
+
+      <p class="hero-subtitle reveal">
+        Small-batch single-origin roasts infused with toasted cardamom, black sesame, wild saffron honey, and sun-ripened yuzu. Pull up a chair in the amber light.
+      </p>
+
+      <div class="hero-actions reveal">
+        <a href="#menu" class="btn btn-primary">Explore Unique Coffees</a>
+        <a href="#alchemist" class="btn btn-ghost">Find Your Cup &rarr;</a>
+      </div>
+
+      <div class="hero-meta reveal">
+        {
+          HERO_META.map((item, idx) => (
+            <>
+              {idx > 0 && <div class="meta-divider" aria-hidden="true" />}
+              <div class="meta-item">
+                <span class="meta-label">{item.label}</span>
+                <span class="meta-value">{item.value}</span>
+              </div>
+            </>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <a href="#ticker" class="scroll-cue" aria-label="Scroll down">
+    <span>Scroll</span>
+    <span class="scroll-line" aria-hidden="true"></span>
+  </a>
+</section>

@@ -1,0 +1,44 @@
+---
+import { CRAFT_PILLARS } from '../data/coffees';
+---
+
+<section class="section craft-section" id="craft">
+  <div class="container craft-grid">
+    <div class="craft-media reveal">
+      <div class="craft-image-frame">
+        <img
+          src="/images/pour-over-craft.jpg"
+          alt="Barista pouring steaming water from a copper gooseneck kettle into a ceramic pour-over dripper"
+          loading="lazy"
+        />
+      </div>
+      <div class="craft-floating-card">
+        <span class="mono-tag">ROAST BATCH #418</span>
+        <p class="floating-title">Ethiopia Guji Natural</p>
+        <p class="floating-notes">Bergamot &middot; Ripe Fig &middot; Roasted Hazelnut</p>
+      </div>
+    </div>
+
+    <div class="craft-story reveal">
+      <span class="eyebrow">Slow Heat, Wild Ingredients</span>
+      <h2 class="section-title">We treat coffee like <em>culinary storytelling</em>.</h2>
+      <p class="story-lead">
+        Born in a sun-drenched former ceramics studio, Ochre &amp; Steam began with a simple question: what happens when specialty coffee borrows the patience of perfumery and the warmth of a spice kitchen?
+      </p>
+      <p class="story-body">
+        Every morning at 5:30 AM, we toast whole green cardamom pods in cast iron, simmer organic figs with raw blossom honey, and stone-grind black sesame to order. Our baristas pull each shot into hand-thrown clay vessels crafted by neighborhood potters — because how a cup feels in your palms is half the ritual.
+      </p>
+
+      <div class="craft-pillars">
+        {
+          CRAFT_PILLARS.map((pillar) => (
+            <div class="pillar">
+              <span class="pillar-num">{pillar.value}</span>
+              <span class="pillar-label">{pillar.label}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

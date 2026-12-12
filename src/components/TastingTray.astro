@@ -1,0 +1,41 @@
+---
+import { MILK_OPTIONS } from '../data/coffees';
+---
+
+<div class="drawer-backdrop" id="trayBackdrop" aria-hidden="true"></div>
+<aside class="tray-drawer" id="trayDrawer" aria-hidden="true" aria-label="Tasting Tray">
+  <div class="tray-header">
+    <div>
+      <span class="mono-tag">BAR RESERVATION</span>
+      <h2>Your Tasting Tray</h2>
+    </div>
+    <button type="button" class="icon-close" id="closeTrayBtn" aria-label="Close tasting tray">
+      &times;
+    </button>
+  </div>
+
+  <div class="tray-body" id="trayItems">
+    <div class="tray-empty">
+      <span class="mono-tag">EMPTY TRAY</span>
+      <p>Your tasting tray is waiting for its first pour. Explore our signature creations or try the Flavor Compass.</p>
+      <a href="#menu" class="btn btn-subtle" id="browseMenuFromTray">Browse Unique Brews</a>
+    </div>
+  </div>
+
+  <div class="tray-footer" id="trayFooter" style="display: none;">
+    <div class="tray-customize">
+      <label for="milkSelect">Preferred Milk / Base</label>
+      <select id="milkSelect">
+        {MILK_OPTIONS.map((option) => <option value={option.value}>{option.label}</option>)}
+      </select>
+    </div>
+    <div class="tray-summary-row">
+      <span>Estimated Total</span>
+      <strong id="trayTotal">$0.00</strong>
+    </div>
+    <button type="button" class="btn btn-primary btn-full" id="reserveOrderBtn">
+      Reserve Cups at the Bar
+    </button>
+    <p class="tray-note">No upfront payment — we begin steeping when you arrive.</p>
+  </div>
+</aside>

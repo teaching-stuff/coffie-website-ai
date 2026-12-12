@@ -1,0 +1,66 @@
+---
+import { OPENING_HOURS, WEEKLY_EVENTS } from '../data/coffees';
+---
+
+<section class="section visit-section" id="visit">
+  <div class="container">
+    <div class="visit-banner reveal">
+      <img
+        src="/images/cafe-interior.jpg"
+        alt="Warm sunlit boutique coffee shop interior with terracotta plaster walls, curved oak espresso bar, handmade ceramics, and trailing greenery"
+        loading="lazy"
+      />
+      <div class="visit-banner-overlay">
+        <span class="eyebrow eyebrow-light">The Sanctuary</span>
+        <h2>Warm plaster, spinning vinyl, and a window seat waiting for you.</h2>
+      </div>
+    </div>
+
+    <div class="visit-details-grid">
+      <div class="visit-card reveal">
+        <span class="mono-tag">LOCATION &amp; HOURS</span>
+        <h3>214 Alder &amp; Clay Lane</h3>
+        <p class="visit-text">Arts District Courtyard &middot; Entrance beneath the olive tree arch.</p>
+        <ul class="hours-list">
+          {
+            OPENING_HOURS.map((item) => (
+              <li>
+                <span>{item.days}</span>
+                <span>{item.hours}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="visit-card reveal">
+        <span class="mono-tag">WEEKLY GATHERINGS</span>
+        <h3>After-Hours &amp; Cuppings</h3>
+        <ul class="events-list">
+          {
+            WEEKLY_EVENTS.map((event) => (
+              <li>
+                <strong>{event.title}</strong>
+                <span>{event.details}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="visit-card visit-card-warm reveal">
+        <span class="mono-tag">THE APOTHECARY LETTER</span>
+        <h3>Join the First-Pour Club</h3>
+        <p class="visit-text">
+          Receive seasonal menu previews, home brew recipes, and early invites to our candlelit tasting flights.
+        </p>
+        <form class="newsletter-form" id="newsletterForm">
+          <label for="newsletterEmail" class="sr-only">Email address</label>
+          <input type="email" id="newsletterEmail" name="email" placeholder="you@example.com" required />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <p class="form-feedback" id="newsletterFeedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
